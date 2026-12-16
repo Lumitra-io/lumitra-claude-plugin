@@ -1,0 +1,8 @@
+{
+  "name": "lumitra",
+  "version": "1.0.0",
+  "description": "Research restaurants, compare menus and rank prospects using Lumitra’s restaurant intelligence.",
+  "author": { "name": "Lumitra, Inc." },
+  "license": "Proprietary",
+  "privacyPolicyUrl": "https://lumitra.io/privacy"
+}

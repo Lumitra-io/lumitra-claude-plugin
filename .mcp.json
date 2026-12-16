@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "lumitra": {
+      "type": "http",
+      "url": "https://api.lumitra.io/mcp"
+    }
+  }
+}
