@@ -1,0 +1,30 @@
+name: Publish Lumitra MCP registry listing
+on:
+  push:
+    branches: [publish/mcp-registry-1.0.0]
+    paths: [server.json, .github/workflows/registry-lumitra.yml]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    if: github.repository == 'Lumitra-io/lumitra-claude-plugin'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Verify publisher and submit public endpoint metadata
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsSL -o publisher.tgz https://github.com/modelcontextprotocol/registry/releases/download/v1.8.34/mcp-publisher_linux_amd64.tar.gz
+          echo '30151c42b54148b753b35822aad96b3c408455adbd253a88a41acf94b00a8692  publisher.tgz' | sha256sum --check
+          tar -xzf publisher.tgz mcp-publisher
+          cp "$GITHUB_WORKSPACE/server.json" .
+          ./mcp-publisher validate
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
