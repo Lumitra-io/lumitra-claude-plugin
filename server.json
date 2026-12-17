@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.lumitra-io/lumitra",
+  "name": "io.github.Lumitra-io/lumitra",
   "title": "Lumitra Restaurant Intelligence",
   "description": "Find restaurant groups, compare locations, menus and hiring activity, and track saved searches.",
   "version": "1.0.0",
